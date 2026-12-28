@@ -12,6 +12,7 @@
     "dataTypes": ["name", "email", "phone", "dob", "password-hash"],
     "level": 3,
     "cause": "2013年頃の侵入。侵入経路は公表資料上、十分には特定されていない",
+    "causeEn": "The intrusion occurred around 2013. Public disclosures did not fully identify how the attackers gained access.",
     "sourceUrl": "https://www.wired.com/story/yahoo-hack-billion-users/"
   },
   {
@@ -27,6 +28,7 @@
     "dataTypes": ["name", "email", "phone", "dob", "address", "government-id"],
     "level": 5,
     "cause": "不正アクセスにより大量の個人情報を含むデータが公開・流通した可能性",
+    "causeEn": "A large dataset containing personal information may have been exposed and circulated after unauthorized access.",
     "sourceUrl": "https://www.troyhunt.com/inside-the-3-billion-people-national-public-data-breach"
   },
   {
@@ -42,6 +44,7 @@
     "dataTypes": ["name", "email", "phone", "dob", "address", "passport-number"],
     "level": 4,
     "cause": "Starwood予約システムへの不正侵入が2014年から継続し、2018年に発覚",
+    "causeEn": "Intruders accessed the Starwood reservation system beginning in 2014; the incident was discovered in 2018.",
     "sourceUrl": "https://news.marriott.com/news/2018/11/30/marriott-announces-starwood-guest-reservation-database-security-incident"
   },
   {
@@ -57,6 +60,7 @@
     "dataTypes": ["name", "cpf", "email", "phone", "address", "dob"],
     "level": 5,
     "cause": "複数のデータベースに対する不正アクセスとデータ販売・流通",
+    "causeEn": "Multiple databases were accessed without authorization, and the data was offered and circulated.",
     "sourceUrl": "https://www.bleepingcomputer.com/news/security/223-million-brazilian-citizens-have-their-personal-data-leaked-online/"
   },
   {
@@ -72,6 +76,7 @@
     "dataTypes": ["name", "dob", "address", "health-record", "government-id"],
     "level": 5,
     "cause": "ALPHV/BlackCatによるランサムウェア攻撃とデータ窃取",
+    "causeEn": "Data was stolen in a ransomware attack attributed to ALPHV/BlackCat.",
     "sourceUrl": "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident/index.html"
   },
   {
@@ -87,6 +92,7 @@
     "dataTypes": ["name", "dob", "address", "ssn", "credit-card"],
     "level": 5,
     "cause": "脆弱性の未修正と不正アクセスによるデータ窃取",
+    "causeEn": "Data was stolen after attackers exploited an unpatched vulnerability to gain unauthorized access.",
     "sourceUrl": "https://www.equifaxsecurity2017.com/"
   },
   {
@@ -102,6 +108,7 @@
     "dataTypes": ["name", "address", "dob", "government-id", "financial-record"],
     "level": 5,
     "cause": "MOVEit Transferのゼロデイ脆弱性CVE-2023-34362を悪用した攻撃",
+    "causeEn": "Attackers exploited the MOVEit Transfer zero-day vulnerability CVE-2023-34362.",
     "sourceUrl": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a"
   },
   {
@@ -117,6 +124,7 @@
     "dataTypes": ["name", "email", "dob", "password-hash"],
     "level": 3,
     "cause": "不正アクセスによりユーザーデータベースが窃取された",
+    "causeEn": "An unauthorized intrusion resulted in theft of the user database.",
     "sourceUrl": "https://www.zdnet.com/article/hacker-leaks-15-million-records-from-tokopedias-indonesias-largest-online-store/"
   },
   {
@@ -132,6 +140,7 @@
     "dataTypes": ["email"],
     "level": 2,
     "cause": "公開された公表情報に基づくメールアドレスの流出",
+    "causeEn": "Email addresses were exposed, according to public disclosures.",
     "sourceUrl": "https://www.alala.jp/"
   },
   {
@@ -147,6 +156,7 @@
     "dataTypes": ["phone", "phone-sim-id", "usim-authentication-key"],
     "level": 4,
     "cause": "通信事業者のシステムへの不正侵入",
+    "causeEn": "Attackers gained unauthorized access to a telecommunications provider's systems.",
     "sourceUrl": "https://www.sktelecom.com/"
   },
   {
@@ -162,6 +172,7 @@
     "dataTypes": ["name", "dob", "address", "health-record", "government-id"],
     "level": 5,
     "cause": "侵害された認証情報を悪用した不正アクセスと顧客データ窃取",
+    "causeEn": "Attackers used compromised credentials to gain unauthorized access and steal customer data.",
     "sourceUrl": "https://www.cyber.gov.au/about-us/view-all-content/alerts/medibank-cyber-incident"
   },
   {
@@ -177,6 +188,7 @@
     "dataTypes": ["name", "address", "phone", "credit-card"],
     "level": 4,
     "cause": "委託先システムへの不正アクセスに伴う個人情報流出",
+    "causeEn": "Personal information was exposed following unauthorized access to a contractor's system.",
     "sourceUrl": "https://www.ntt-west.co.jp/"
   },
   {
@@ -192,6 +204,7 @@
     "dataTypes": ["name", "address", "dob", "bank-details", "government-id"],
     "level": 5,
     "cause": "ランサムウェアグループによる不正アクセスとデータ窃取",
+    "causeEn": "A ransomware group gained unauthorized access and stole data.",
     "sourceUrl": "https://www.capita.com/news/capita-provides-update-cyber-incident"
   },
   {
@@ -207,6 +220,7 @@
     "dataTypes": ["name", "email", "phone", "dob", "address"],
     "level": 2,
     "cause": "外部委託のカスタマーサービスプラットフォームへの不正アクセス",
+    "causeEn": "Attackers gained unauthorized access to an outsourced customer service platform.",
     "sourceUrl": "https://www.qantas.com/au/en/qantas-group/acting-responsibly/our-people.html"
   },
   {
@@ -222,6 +236,167 @@
     "dataTypes": ["name", "address", "email", "credit-card"],
     "level": 4,
     "cause": "決済ページへ不正スクリプトを挿入するMagecart攻撃",
+    "causeEn": "A Magecart attack inserted a malicious script into a payment page.",
     "sourceUrl": "https://www.britishairways.com/content/information/about-british-airways/data-incident"
+  },
+  {
+    "id": "benesse-2014",
+    "company": "ベネッセコーポレーション",
+    "country": "JP",
+    "city": "Okayama",
+    "lat": 34.6654,
+    "lng": 133.9185,
+    "announcedYear": 2014,
+    "records": 35043000,
+    "recordsUnit": "records",
+    "dataTypes": ["name", "address", "phone", "dob"],
+    "level": 2,
+    "cause": "業務委託先の元従業員が顧客データベースから個人情報を不正に持ち出した",
+    "causeEn": "A former employee of an outsourcing partner improperly copied personal information from the customer database.",
+    "sourceUrl": "https://www.benesse.co.jp/customer/bcinfo/news.html"
+  },
+  {
+    "id": "japan-pension-service-2015",
+    "company": "日本年金機構",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6840,
+    "lng": 139.6153,
+    "announcedYear": 2015,
+    "records": 1250000,
+    "recordsUnit": "records",
+    "dataTypes": ["name", "address", "dob", "government-id"],
+    "level": 5,
+    "cause": "職員がウイルスメールを開いたことを契機に不正アクセスを受け、基礎年金番号などが流出した",
+    "causeEn": "A staff member opened a malware email, leading to unauthorized access and exposure of basic pension numbers and other information.",
+    "sourceUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000152638.html"
+  },
+  {
+    "id": "jtb-2016",
+    "company": "JTB",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6178,
+    "lng": 139.7463,
+    "announcedYear": 2016,
+    "records": 7930000,
+    "recordsUnit": "possible",
+    "dataTypes": ["name", "address", "phone", "email", "passport-number"],
+    "level": 5,
+    "cause": "従業員が受信した標的型メールを起点に端末がマルウェアに感染し、顧客情報が流出した可能性がある",
+    "causeEn": "A targeted email received by an employee infected a device with malware, resulting in possible exposure of customer information.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52MEdjMHdwalphM3R3RmJWdjd0TlFuZlFWUjZDRWxtcmxaYmc4Vm9qQUZIYjVQdGNLdnQ0U0pEeV9pUElFNUhBUEl1WVY3Qi1fR0t1V1FDOV9jMkhlYkotZVphYlJyb1ZybnVNMg?oc=5"
+  },
+  {
+    "id": "amagasaki-usb-loss-2022",
+    "company": "兵庫県尼崎市",
+    "country": "JP",
+    "city": "Amagasaki",
+    "lat": 34.7332,
+    "lng": 135.4064,
+    "announcedYear": 2022,
+    "records": 465177,
+    "recordsUnit": "possible",
+    "dataTypes": ["name", "address", "dob", "bank-details"],
+    "level": 5,
+    "cause": "委託先事業者の従業員が全市民の情報を保存したUSBメモリーを紛失した。後に発見・回収され、第三者による利用は確認されていない",
+    "causeEn": "A contractor's employee lost a USB drive containing residents' information. It was later found and recovered; no use by a third party was confirmed.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1oYVNNcE9rUXkta0U2ZmFhWU1MZE12MmU3OFlJbmtPSmxUaEx0R24wLTVGUTYwOHRpak43dGpjWndUZ2JaWjZJMWNmQmdCb1VibDFxSF9yMjJVakU2dUszZnY0UmlIdVFtcDlFaA?oc=5"
+  },
+  {
+    "id": "line-yahoo-2023",
+    "company": "LINEヤフー",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6794,
+    "lng": 139.7364,
+    "announcedYear": 2023,
+    "records": 440000,
+    "recordsUnit": "possible",
+    "dataTypes": ["email", "phone", "username"],
+    "level": 3,
+    "cause": "委託先の従業員端末がマルウェアに感染し、関連会社のシステムを経由した不正アクセスが発生した",
+    "causeEn": "Malware on a contractor employee's computer led to unauthorized access through a related company's systems.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1iLVRkR0dnMjZNU1J4eTZkczBRdFZ0ckdwYWVTa3JBSWRfd3Q3STFpZkZqVDVjV0JTZ1RvYnppZi0zX2Zmei1vUkVIQVVFbExRODVzN05XVTFRMkJ4R085SVZOYzFGNGZya2J3Mw?oc=5"
+  },
+  {
+    "id": "toyota-cloud-exposure-2023",
+    "company": "トヨタ自動車",
+    "country": "JP",
+    "city": "Toyota",
+    "lat": 35.0826,
+    "lng": 137.1564,
+    "announcedYear": 2023,
+    "records": 2150000,
+    "recordsUnit": "possible",
+    "dataTypes": ["vehicle-location", "vehicle-identifiers"],
+    "level": 2,
+    "cause": "クラウド環境の設定不備により、車両位置情報などが外部から閲覧可能な状態になっていた可能性がある。第三者による取得は確認されていない",
+    "causeEn": "A cloud configuration error may have made vehicle location data accessible from outside. No third-party access was confirmed.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTm5mYXBLNHpZazRtd0tTNFpRbnZSZ3pLMmJlV3BUN0kzaFltNXloZjFNQ3hXU0VGcEprZHJXcDdfeDBKUFNfdG82TjB1MlREUVJsXzMwRXRBMjJKTkhQT0d0S01VT0tNQV9hZHZiRVZJOFJMR3VYZm95MlUtMTBpRTJWLU96ZW9J?oc=5"
+  },
+  {
+    "id": "yahoo-bb-2004",
+    "company": "ソフトバンクBB（Yahoo! BB）",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6637,
+    "lng": 139.7595,
+    "announcedYear": 2004,
+    "records": 4517039,
+    "recordsUnit": "records",
+    "dataTypes": ["name", "address", "phone", "email"],
+    "level": 2,
+    "cause": "業務委託先の元従業員が顧客情報を不正に持ち出した",
+    "causeEn": "A former employee of an outsourcing partner improperly removed customer information.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1oNldGRXE4djNaYmpudG9hekQ0RENhb3FRZnZmYjNfZU90cWdHbnZxazZ6NzJVUE9aSHJHeWJ4d0QzeDJtellDMUZ3UWlMaEgyQkU2SjRIaEc4U01qYmlDMVBiaG0wa1J2XzhPLVA2TWU0cktn?oc=5"
+  },
+  {
+    "id": "kadokawa-2024",
+    "company": "KADOKAWA",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6957,
+    "lng": 139.7466,
+    "announcedYear": 2024,
+    "records": 254241,
+    "recordsUnit": "records",
+    "dataTypes": ["name", "email", "phone", "address"],
+    "level": 2,
+    "cause": "ランサムウェア攻撃によりグループのネットワークへ不正侵入され、一部の個人情報が漏洩した",
+    "causeEn": "A ransomware attack led to unauthorized access to the group's network and leakage of some personal information.",
+    "sourceUrl": "https://group.kadokawa.co.jp/information/media-download/1356/d3f77b589c58d083/"
+  },
+  {
+    "id": "sony-playstation-network-2011",
+    "company": "ソニー（PlayStation Network）",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6285,
+    "lng": 139.7407,
+    "announcedYear": 2011,
+    "records": 77000000,
+    "recordsUnit": "accounts",
+    "dataTypes": ["name", "address", "email", "dob", "username", "password"],
+    "level": 3,
+    "cause": "PlayStation Networkへの不正侵入によりアカウント情報が流出した",
+    "causeEn": "A cyber intrusion into the PlayStation Network exposed account information.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUUQyTXdSTmxDVGdweTh2Wlc2WC1jeUMxc0pBUGxkNHR6YmxVZy1DQ0xDQ1RRMzJEYVpxVUJwT1JVZ0NjR1FrcGNtSzVlUWVHdzJSYW1aZ04teUZONXdtMURlU190NUY2UWtOaEdtQmhWRzdYa0NjNnFGVXBjTFBJbWdfRHF3NzY3SERJ?oc=5"
+  },
+  {
+    "id": "aflac-japan-2026",
+    "company": "アフラック生命保険",
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.6921,
+    "lng": 139.6950,
+    "announcedYear": 2026,
+    "records": 4380000,
+    "recordsUnit": "people",
+    "dataTypes": ["name", "address", "phone", "dob", "bank-details"],
+    "level": 5,
+    "cause": "会員向けサービスへの不正アクセスにより顧客情報が流出し、約23万人分には保険料振替口座情報も含まれていた",
+    "causeEn": "Unauthorized access to a member service exposed customer information; approximately 230,000 people also had bank debit account information involved.",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE54MkxKcXlGdEJJMzdlVmU3UDVEUnBHYmJ2clR2enVoNEZMWE5nRUxsYVFTNmxOczVnQmdraGhaVlktQ2FwZWRUY0F3aFU4VjA0bEdFS0J6QkR5MGxMN1MyQkdmcHZ1UjA?oc=5"
   }
 ]

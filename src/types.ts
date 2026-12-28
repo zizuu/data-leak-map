@@ -7,13 +7,16 @@ export interface Incident {
   company: string;
   country: string;
   city: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
   announcedYear: number;
+  yearLabel?: string;
   records: number;
   recordsUnit: RecordsUnit;
   dataTypes: string[];
   level: IncidentLevel;
   cause: string;
+  causeEn?: string;
   sourceUrl: string;
+  sourceKind?: 'manual' | 'hibp';
 }
