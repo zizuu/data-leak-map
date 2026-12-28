@@ -219,9 +219,11 @@ const dataTypeLabels: Record<string, string> = {
   dob: t('dataDob'),
   address: t('dataAddress'),
   password: t('dataPassword'),
+  'password-plain': t('dataPasswordPlain'),
   'password-hash': t('dataPasswordHash'),
   'credit-card': t('dataCreditCard'),
   'government-id': t('dataGovernmentId'),
+  'my-number': t('dataMyNumber'),
   'passport-number': t('dataPassport'),
   'health-record': t('dataHealthRecord'),
   'bank-details': t('dataBankDetails'),
@@ -243,6 +245,10 @@ const dataTypeLabels: Record<string, string> = {
   'benefit-category': t('dataBenefitCategory'),
   'employment-record': t('dataEmploymentRecord'),
   'membership-number': t('dataMembershipNumber'),
+  'company-info': t('dataCompanyInfo'),
+  age: t('dataAge'),
+  gender: t('dataGender'),
+  'email-preferences': t('dataEmailPreferences'),
 };
 
 const riskAdviceRules = [
@@ -263,6 +269,7 @@ const riskAdviceRules = [
   {
     types: [
       'password',
+      'password-plain',
       'password-hash',
       'username',
       'auth-token',
@@ -282,7 +289,7 @@ const riskAdviceRules = [
     defense: t('defenseCard'),
   },
   {
-    types: ['government-id', 'passport-number', 'ssn', 'cpf'],
+    types: ['government-id', 'my-number', 'passport-number', 'ssn', 'cpf'],
     level: 5,
     title: t('riskIdTitle'),
     risk: t('riskId'),
@@ -603,6 +610,7 @@ const recordsUnitLabels: Record<Incident['recordsUnit'], string> = {
   records: t('unitRecords'),
   households: t('unitHouseholds'),
   companies: t('unitCompanies'),
+  'email-addresses': t('unitEmailAddresses'),
 };
 
 const recordsCertaintyLabels: Record<RecordsCertainty, string> = {
@@ -614,6 +622,12 @@ const recordsCertaintyLabels: Record<RecordsCertainty, string> = {
 };
 
 const formatRecords = (incident: Incident) => {
+  const display =
+    language === 'en' ? incident.recordsDisplayEn : incident.recordsDisplayJa;
+  if (display) {
+    return `${display}${language === 'ja' ? '' : ' '}${recordsUnitLabels[incident.recordsUnit]}`;
+  }
+
   const value = incident.records;
   if (language === 'en') {
     const qualifier = incident.recordsQualifier === 'at-least' ? t('atLeast') : '';
@@ -836,6 +850,7 @@ legend.innerHTML = `
     <span class="scale-circles" aria-hidden="true"><i></i><i></i></span>
     <span><strong>${t('sizeTitle')}</strong> ${t('sizeDescription')}</span>
   </div>
+  <p class="legend-marker-note">${t('markerLegend')}</p>
   <div class="level-legend">
     <div><span class="legend-dot level-1"></span><strong>Lv1</strong><span>${t('level1Type')}</span><small>${t('level1Risk')}</small></div>
     <div><span class="legend-dot level-2"></span><strong>Lv2</strong><span>${t('level2Type')}</span><small>${t('level2Risk')}</small></div>
@@ -1117,6 +1132,8 @@ const openDetail = (incident: Incident) => {
       : language === 'en'
         ? incident.causeEn ?? incident.cause
         : incident.cause;
+  const recordsNote =
+    language === 'en' ? incident.recordsNoteEn : incident.recordsNote;
   const riskAdvice = riskAdviceRules
     .map((rule) => {
       const matchedTypes = rule.types.filter((type) => incident.dataTypes.includes(type));
@@ -1148,6 +1165,7 @@ const openDetail = (incident: Incident) => {
       </div>
       <div><span>${t('infoLevel')}</span><strong><i class="level-dot level-${incident.level}"></i>Lv${incident.level} / ${levelNames[incident.level]}</strong></div>
     </div>
+    ${recordsNote ? `<div class="detail-section"><h3>${t('recordsNoteHeading')}</h3><p>${escapeHtml(recordsNote)}</p></div>` : ''}
     <div class="detail-section">
     <h3>${t('leakedTypes')}</h3>
     <p>${escapeHtml(incident.dataTypes.map((type) => dataTypeLabels[type] ?? type).join(language === 'ja' ? ' / ' : ', '))}</p>
@@ -1195,6 +1213,7 @@ const renderIncidentList = () => {
     item.type = 'button';
     item.className = 'incident-item';
     item.dataset.incidentId = incident.id;
+    item.title = incident.company;
     if (!hasCoordinates(incident)) item.classList.add('is-list-only');
     const yearLabel = incident.yearLabel ? t('incidentYearLabel') : t('incidentYear');
     const locationAndYear = hasCoordinates(incident)
@@ -1207,7 +1226,7 @@ const renderIncidentList = () => {
         <span>${escapeHtml(locationAndYear)}</span>
       </span>
       <span class="item-records">
-        <span>${formatRecords(incident)}</span>
+        <span class="item-records-value">${formatRecords(incident)}</span>
         <small class="certainty-label">${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}</small>
       </span>
     `;

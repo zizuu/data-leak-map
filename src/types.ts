@@ -1,4 +1,10 @@
-export type RecordsUnit = 'accounts' | 'people' | 'records' | 'households' | 'companies';
+export type RecordsUnit =
+  | 'accounts'
+  | 'people'
+  | 'records'
+  | 'households'
+  | 'companies'
+  | 'email-addresses';
 export type RecordsCertainty = 'confirmed' | 'possible' | 'maximum' | 'reported' | 'hibp';
 export type RecordsQualifier = 'at-least';
 
@@ -17,6 +23,10 @@ export interface Incident {
   recordsUnit: RecordsUnit;
   recordsCertainty: RecordsCertainty;
   recordsQualifier?: RecordsQualifier;
+  recordsDisplayJa?: string;
+  recordsDisplayEn?: string;
+  recordsNote?: string;
+  recordsNoteEn?: string;
   dataTypes: string[];
   level: IncidentLevel;
   cause: string;

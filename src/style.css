@@ -25,15 +25,15 @@ body {
   pointer-events: none;
   content: "";
   background-image:
-    radial-gradient(circle at 7% 16%, rgb(255 244 214 / 72%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 19% 73%, rgb(236 205 151 / 58%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 28% 31%, rgb(255 244 214 / 48%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 39% 87%, rgb(255 244 214 / 64%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 52% 12%, rgb(236 205 151 / 62%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 63% 79%, rgb(255 244 214 / 54%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 74% 25%, rgb(255 244 214 / 72%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 86% 61%, rgb(236 205 151 / 58%) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 94% 39%, rgb(255 244 214 / 48%) 0 1px, transparent 1.5px);
+    radial-gradient(circle at 7% 16%, rgb(255 244 214 / 38%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 19% 73%, rgb(236 205 151 / 30%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 28% 31%, rgb(255 244 214 / 24%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 39% 87%, rgb(255 244 214 / 34%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 52% 12%, rgb(236 205 151 / 32%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 63% 79%, rgb(255 244 214 / 28%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 74% 25%, rgb(255 244 214 / 38%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 86% 61%, rgb(236 205 151 / 30%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 94% 39%, rgb(255 244 214 / 24%) 0 1px, transparent 1.5px);
   mask-image: radial-gradient(circle at center, transparent 0 var(--globe-radius, 0px), #000 calc(var(--globe-radius, 0px) + 4px));
   -webkit-mask-image: radial-gradient(circle at center, transparent 0 var(--globe-radius, 0px), #000 calc(var(--globe-radius, 0px) + 4px));
 }
@@ -283,13 +283,23 @@ input {
 
 .item-records {
   min-width: 0;
-  max-width: 110px;
+  max-width: 145px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 3px;
   text-align: right;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.item-records-value {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+html[lang="ja"] .item-records-value {
+  white-space: nowrap;
 }
 
 .list-empty {
@@ -1227,6 +1237,23 @@ input {
 
 .legend-scale strong {
   color: #e2e8f0;
+}
+
+.legend-scale > span:last-child,
+.level-legend > div > span:not(.legend-dot),
+.level-legend small {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.legend-marker-note {
+  margin: 0 0 8px;
+  border-bottom: 1px solid rgb(148 163 184 / 10%);
+  color: #94a3b8;
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 0 0 8px;
 }
 
 .scale-circles {

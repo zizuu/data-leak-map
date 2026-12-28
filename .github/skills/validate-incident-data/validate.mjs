@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const incidentUrl = new URL('../../../data/incidents.json', import.meta.url);
 const incidents = JSON.parse(readFileSync(incidentUrl, 'utf8'));
-const validUnits = new Set(['accounts', 'people', 'records', 'households', 'companies']);
+const validUnits = new Set(['accounts', 'people', 'records', 'households', 'companies', 'email-addresses']);
 const validCertainties = new Set(['confirmed', 'possible', 'maximum', 'reported', 'hibp']);
 const validQualifiers = new Set(['at-least']);
 const errors = [];
@@ -49,6 +49,20 @@ for (const [index, incident] of incidents.entries()) {
   if (incident.recordsQualifier !== undefined &&
       !validQualifiers.has(incident.recordsQualifier)) {
     errors.push(`${label}: unsupported recordsQualifier "${incident.recordsQualifier}".`);
+  }
+  for (const field of ['recordsDisplayJa', 'recordsDisplayEn', 'recordsNote', 'recordsNoteEn']) {
+    if (incident[field] !== undefined &&
+        (typeof incident[field] !== 'string' || !incident[field].trim())) {
+      errors.push(`${label}: ${field} must be a non-empty string when provided.`);
+    }
+  }
+  if ((incident.recordsDisplayJa === undefined) !==
+      (incident.recordsDisplayEn === undefined)) {
+    errors.push(`${label}: recordsDisplayJa and recordsDisplayEn must be provided together.`);
+  }
+  if ((incident.recordsNote === undefined) !==
+      (incident.recordsNoteEn === undefined)) {
+    errors.push(`${label}: recordsNote and recordsNoteEn must be provided together.`);
   }
   if (!Array.isArray(incident.dataTypes) || incident.dataTypes.length === 0 ||
       incident.dataTypes.some((type) => typeof type !== 'string' || !type.trim())) {
