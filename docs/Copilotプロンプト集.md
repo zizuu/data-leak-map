@@ -29,9 +29,11 @@ CLAUDE.md と docs/計画書.md を読んでください。
 CLAUDE.md と docs/計画書.md の「4. データ設計」と「初期データ候補」の表を読んでください。
 
 data/incidents.json を作成し、初期15件の事件データを入れてください。
-各件に id, company, country, city, lat, lng, announcedYear, records, recordsUnit, dataTypes, level, cause, sourceUrl を含めること。
+各件に id, company, country, city, lat, lng, announcedYear, records, recordsUnit, recordsCertainty, dataTypes, level, cause, sourceUrl を含めること。
 緯度経度は本社所在地の都市の座標を使うこと。
-recordsUnit は accounts / people / records / possible のいずれかで、単位を正確に区別すること。
+recordsUnit は accounts / people / records / households / companies のいずれかで、単位を正確に区別すること。
+recordsCertainty は confirmed / possible / maximum / reported / hibp のいずれかで、単位とは分けて件数の確度を示すこと。
+「以上」の件数は必要に応じて recordsQualifier: at-least を設定すること。
 level は計画書の情報レベル定義に基づいて判定すること。
 sourceUrl は各事件の公表・報道ページのURLを入れること（不明な場合は空にせず、検索して確認すること）。
 

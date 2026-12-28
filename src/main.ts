@@ -9,7 +9,7 @@ import {
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { FeatureCollection, Point } from 'geojson';
 import { incidents as manualIncidents } from './data';
-import type { Incident, IncidentLevel } from './types';
+import type { Incident, IncidentLevel, RecordsCertainty } from './types';
 import { translate, type Language, type TranslationKey } from './i18n';
 
 const languageStorageKey = 'leakmap-language';
@@ -236,6 +236,13 @@ const dataTypeLabels: Record<string, string> = {
   'password-hint': t('dataPasswordHint'),
   'vehicle-location': t('dataVehicleLocation'),
   'vehicle-identifiers': t('dataVehicleIdentifiers'),
+  'order-history': t('dataOrderHistory'),
+  'purchase-history': t('dataPurchaseHistory'),
+  'customer-support-history': t('dataCustomerSupportHistory'),
+  'contract-information': t('dataContractInformation'),
+  'benefit-category': t('dataBenefitCategory'),
+  'employment-record': t('dataEmploymentRecord'),
+  'membership-number': t('dataMembershipNumber'),
 };
 
 const riskAdviceRules = [
@@ -510,6 +517,7 @@ const toHibpIncidents = (entries: HibpBreach[]): Incident[] => {
           yearLabel: t('incidentYearLabel'),
           records: entry.PwnCount,
           recordsUnit: 'accounts',
+          recordsCertainty: 'hibp',
           dataTypes,
           level,
           cause: translate('ja', 'hibpCause'),
@@ -577,19 +585,39 @@ const countryNames: Record<string, string> = {
   KR: t('countryKR'),
   AU: t('countryAU'),
   GB: t('countryGB'),
+  CA: t('countryCA'),
+  CO: t('countryCO'),
+  FR: t('countryFR'),
+  NL: t('countryNL'),
+  SE: t('countrySE'),
+  KE: t('countryKE'),
+  NZ: t('countryNZ'),
+  SG: t('countrySG'),
+  TW: t('countryTW'),
+  HK: t('countryHK'),
 };
 
 const recordsUnitLabels: Record<Incident['recordsUnit'], string> = {
   accounts: t('unitAccounts'),
   people: t('unitPeople'),
   records: t('unitRecords'),
-  possible: t('unitPossible'),
+  households: t('unitHouseholds'),
+  companies: t('unitCompanies'),
+};
+
+const recordsCertaintyLabels: Record<RecordsCertainty, string> = {
+  confirmed: t('certaintyConfirmed'),
+  possible: t('certaintyPossible'),
+  maximum: t('certaintyMaximum'),
+  reported: t('certaintyReported'),
+  hibp: t('certaintyHibp'),
 };
 
 const formatRecords = (incident: Incident) => {
   const value = incident.records;
   if (language === 'en') {
-    return `${value.toLocaleString('en-US')} ${recordsUnitLabels[incident.recordsUnit]}`;
+    const qualifier = incident.recordsQualifier === 'at-least' ? t('atLeast') : '';
+    return `${qualifier}${value.toLocaleString('en-US')} ${recordsUnitLabels[incident.recordsUnit]}`;
   }
   const formatted =
     value >= 100_000_000
@@ -603,8 +631,14 @@ const formatRecords = (incident: Incident) => {
         : value >= 1_000
           ? `約${(value / 1_000).toLocaleString('ja-JP', { maximumFractionDigits: 1 })}千`
           : `約${value.toLocaleString('ja-JP')}`;
+  if (incident.recordsQualifier === 'at-least') {
+    return `${formatted.replace(/^約/, '')}${recordsUnitLabels[incident.recordsUnit]}以上`;
+  }
   return `${formatted}${recordsUnitLabels[incident.recordsUnit]}`;
 };
+
+const formatRecordsCertainty = (incident: Incident) =>
+  recordsCertaintyLabels[incident.recordsCertainty];
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
@@ -645,6 +679,10 @@ panel.innerHTML = `
   <div class="catalog-status" id="catalog-status" aria-live="polite">${t('catalogLoading')}</div>
   <div class="incident-list" id="incident-list"></div>
   <footer class="panel-footer">
+    <div class="dataset-note">
+      <span>${t('dataLastUpdated')}</span>
+      <span>${t('collectionCriteria')}</span>
+    </div>
     ${t('hibpFooter')} <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
     ・ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
@@ -827,6 +865,7 @@ aboutModal.innerHTML = `
     <section>
       <h3>${t('aboutDataHeading')}</h3>
       <p>${t('aboutData')}</p>
+      <p class="about-data-note">${t('dataLastUpdated')} · ${t('collectionCriteria')}</p>
     </section>
     <section>
       <h3>${t('hibpHeading')}</h3>
@@ -1102,7 +1141,11 @@ const openDetail = (incident: Incident) => {
     <h2>${escapeHtml(incident.company)}</h2>
     <div class="detail-meta">
       <div><span>${escapeHtml(incident.yearLabel ? t('incidentYearLabel') : t('incidentYear'))}</span><strong>${incident.announcedYear}</strong></div>
-      <div><span>${t('leakedRecords')}</span><strong>${formatRecords(incident)}</strong></div>
+      <div>
+        <span>${t('leakedRecords')}</span>
+        <strong>${formatRecords(incident)}</strong>
+        <small class="certainty-label">${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}</small>
+      </div>
       <div><span>${t('infoLevel')}</span><strong><i class="level-dot level-${incident.level}"></i>Lv${incident.level} / ${levelNames[incident.level]}</strong></div>
     </div>
     <div class="detail-section">
@@ -1163,7 +1206,10 @@ const renderIncidentList = () => {
         <strong>${escapeHtml(incident.company)}</strong>
         <span>${escapeHtml(locationAndYear)}</span>
       </span>
-      <span class="item-records">${formatRecords(incident)}</span>
+      <span class="item-records">
+        <span>${formatRecords(incident)}</span>
+        <small class="certainty-label">${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}</small>
+      </span>
     `;
     item.addEventListener('click', () => flyToIncident(incident));
     listElement.appendChild(item);
