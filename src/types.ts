@@ -1,0 +1,19 @@
+export type RecordsUnit = 'accounts' | 'people' | 'records' | 'possible';
+
+export type IncidentLevel = 1 | 2 | 3 | 4 | 5;
+
+export interface Incident {
+  id: string;
+  company: string;
+  country: string;
+  city: string;
+  lat: number;
+  lng: number;
+  announcedYear: number;
+  records: number;
+  recordsUnit: RecordsUnit;
+  dataTypes: string[];
+  level: IncidentLevel;
+  cause: string;
+  sourceUrl: string;
+}
