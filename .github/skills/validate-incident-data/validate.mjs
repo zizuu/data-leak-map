@@ -79,6 +79,9 @@ for (const [index, incident] of incidents.entries()) {
       !['manual', 'hibp'].includes(incident.sourceKind)) {
     errors.push(`${label}: unsupported sourceKind "${incident.sourceKind}".`);
   }
+  if (incident.recordsCertainty === 'hibp' && incident.sourceKind !== 'hibp') {
+    errors.push(`${label}: HIBP certainty requires sourceKind "hibp".`);
+  }
   if (incident.sourceKind === 'hibp') {
     if (incident.recordsUnit !== 'accounts' || incident.recordsCertainty !== 'hibp') {
       errors.push(`${label}: HIBP incidents must use accounts and hibp certainty.`);
@@ -90,7 +93,7 @@ for (const [index, incident] of incidents.entries()) {
       errors.push(`${label}: HIBP incidents must explain in both languages that PwnCount is an HIBP account count.`);
     }
     if (typeof incident.sourceUrl !== 'string' ||
-        !incident.sourceUrl.startsWith('https://haveibeenpwned.com/breach/')) {
+        !/^https:\/\/haveibeenpwned\.com\/breach\/[^/?#]+$/i.test(incident.sourceUrl)) {
       errors.push(`${label}: HIBP incidents must link to their HIBP breach entry.`);
     }
   }

@@ -452,11 +452,14 @@
     "records": 55282226,
     "recordsUnit": "accounts",
     "recordsCertainty": "hibp",
+    "sourceKind": "hibp",
+    "recordsNote": "この値はHIBPカタログのPwnCount（HIBP収録アカウント数）です。公表主体が確定した流出件数ではありません。",
+    "recordsNoteEn": "This is the HIBP catalog PwnCount (HIBP-listed account count), not an official breach count confirmed by the affected organization.",
     "dataTypes": ["email", "phone", "name", "address", "purchase-history"],
     "level": 2,
     "cause": "データ侵害が報道されたが、侵入経路の詳細は公表情報から確認できない",
     "causeEn": "A data breach was reported, but public information does not identify the intrusion path.",
-    "sourceUrl": "https://techcrunch.com/2026/07/21/ai-music-generator-suno-breach-affects-55m-users-per-have-i-been-pwned/"
+    "sourceUrl": "https://haveibeenpwned.com/breach/Suno"
   },
   {
     "id": "canadian-tire-2025",
@@ -466,14 +469,17 @@
     "lat": 43.6532,
     "lng": -79.3832,
     "announcedYear": 2025,
-    "records": 42000000,
-    "recordsUnit": "records",
+    "records": 38306562,
+    "recordsUnit": "accounts",
     "recordsCertainty": "hibp",
+    "sourceKind": "hibp",
+    "recordsNote": "この値はHIBPカタログのPwnCount（HIBP収録アカウント数）です。公表主体が確定した流出件数ではありません。",
+    "recordsNoteEn": "This is the HIBP catalog PwnCount (HIBP-listed account count), not an official breach count confirmed by the affected organization.",
     "dataTypes": ["name", "address", "phone", "email", "dob", "password-hash"],
     "level": 3,
     "cause": "顧客情報への不正アクセスによるデータ侵害として報道された",
     "causeEn": "Media reports described a data breach involving unauthorized access to customer information.",
-    "sourceUrl": "https://securityaffairs.com/188659/data-breach/canadian-tire-2025-data-breach-impacts-38-million-users.html"
+    "sourceUrl": "https://haveibeenpwned.com/breach/CanadianTire"
   },
   {
     "id": "addi-2026",
@@ -486,6 +492,9 @@
     "records": 34532941,
     "recordsUnit": "accounts",
     "recordsCertainty": "hibp",
+    "sourceKind": "hibp",
+    "recordsNote": "この値はHIBPカタログのPwnCount（HIBP収録アカウント数）です。公表主体が確定した流出件数ではありません。",
+    "recordsNoteEn": "This is the HIBP catalog PwnCount (HIBP-listed account count), not an official breach count confirmed by the affected organization.",
     "dataTypes": ["government-id", "name", "address", "phone", "financial-record"],
     "level": 5,
     "cause": "HIBP公開カタログに侵害情報が掲載されているが、個別の侵入原因は確認できない",

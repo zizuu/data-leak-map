@@ -1,6 +1,7 @@
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateDataMetadata } from './update-data-metadata.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDirectory = resolve(root, 'data');
@@ -208,6 +209,7 @@ const run = async () => {
     lastImportedAt: importedAt,
     totalCandidates: reviewedEntries.length,
   });
+  await updateDataMetadata({ force: true });
 
   console.log(`HIBP candidates written to ${candidatesPath}`);
   console.log(`First import: ${previousImportAt === null ? 'yes' : 'no'}`);

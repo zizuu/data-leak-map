@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/update-data-metadata.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/update-data-metadata.mjs",
     "build": "tsc --noEmit && vite build",
     "import:hibp": "node scripts/import-hibp.mjs",
     "validate:incidents": "node .github/skills/validate-incident-data/validate.mjs",
+    "postvalidate:incidents": "node scripts/update-data-metadata.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

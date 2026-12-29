@@ -7,7 +7,7 @@ import {
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { FeatureCollection, Point } from 'geojson';
-import { incidents as manualIncidents } from './data';
+import { dataLastUpdated, incidents as manualIncidents } from './data';
 import type { Incident, IncidentLevel, RecordsCertainty } from './types';
 import { translate, type Language, type TranslationKey } from './i18n';
 
@@ -473,7 +473,7 @@ panel.innerHTML = `
   <div class="incident-list" id="incident-list"></div>
   <footer class="panel-footer">
     <div class="dataset-note">
-      <span>${t('dataLastUpdated')}</span>
+      <span>${t('dataLastUpdated', { date: dataLastUpdated })}</span>
       <span>${t('collectionCriteria')}</span>
     </div>
     ${t('hibpFooter')} <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
@@ -659,7 +659,7 @@ aboutModal.innerHTML = `
     <section>
       <h3>${t('aboutDataHeading')}</h3>
       <p>${t('aboutData')}</p>
-      <p class="about-data-note">${t('dataLastUpdated')} · ${t('collectionCriteria')}</p>
+      <p class="about-data-note">${t('dataLastUpdated', { date: dataLastUpdated })} · ${t('collectionCriteria')}</p>
     </section>
     <section>
       <h3>${t('hibpHeading')}</h3>
@@ -900,6 +900,7 @@ const closeDetail = () => {
 };
 
 const openDetail = (incident: Incident) => {
+  const isHibpCount = incident.recordsCertainty === 'hibp';
   const locationLabel = hasCoordinates(incident)
     ? `${countryNames[incident.country] ?? incident.country} / ${incident.city}`
     : t('locationUnknown');
@@ -938,10 +939,10 @@ const openDetail = (incident: Incident) => {
     <h2>${escapeHtml(incident.company)}</h2>
     <div class="detail-meta">
       <div><span>${escapeHtml(incident.yearLabel ? t('incidentYearLabel') : t('incidentYear'))}</span><strong>${incident.announcedYear}</strong></div>
-      <div>
-        <span>${t('leakedRecords')}</span>
-        <strong>${formatRecords(incident)}</strong>
-        <small class="certainty-label">${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}</small>
+      <div class="${isHibpCount ? 'hibp-count-metric' : ''}">
+        <span>${isHibpCount ? t('hibpCountHeading') : t('leakedRecords')}</span>
+        <strong class="${isHibpCount ? 'hibp-count-value' : ''}">${formatRecords(incident)}</strong>
+        <small class="certainty-label ${isHibpCount ? 'hibp-count-label' : ''}">${isHibpCount ? t('hibpCountDisclaimer') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
       </div>
       <div><span>${t('infoLevel')}</span><strong><i class="level-dot level-${incident.level}"></i>Lv${incident.level} / ${levelNames[incident.level]}</strong></div>
     </div>
@@ -990,6 +991,7 @@ const renderIncidentList = () => {
   }
 
   filtered.forEach((incident) => {
+    const isHibpCount = incident.recordsCertainty === 'hibp';
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'incident-item';
@@ -1008,7 +1010,7 @@ const renderIncidentList = () => {
       </span>
       <span class="item-records">
         <span class="item-records-value">${formatRecords(incident)}</span>
-        <small class="certainty-label">${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}</small>
+        <small class="certainty-label ${isHibpCount ? 'hibp-count-label' : ''}">${isHibpCount ? t('hibpCountListLabel') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
       </span>
     `;
     item.addEventListener('click', () => flyToIncident(incident));
