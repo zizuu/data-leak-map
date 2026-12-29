@@ -33,4 +33,6 @@ export interface Incident {
   causeEn?: string;
   sourceUrl: string;
   sourceKind?: 'manual' | 'hibp';
+  attribution?: string;
+  domain?: string;
 }

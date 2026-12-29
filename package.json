@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "import:hibp": "node scripts/import-hibp.mjs",
+    "validate:incidents": "node .github/skills/validate-incident-data/validate.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

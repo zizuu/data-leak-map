@@ -19,8 +19,7 @@ const ja = {
   sortRecords: '件数順',
   sortYear: '公表年順',
   filterLevel: '情報レベル',
-  catalogLoading: 'HIBPカタログを確認中…',
-  hibpFooter: 'HIBPデータ:',
+  hibpFooter: 'HIBPデータの帰属表示:',
   openList: '事件一覧を開く',
   incidentList: '事件一覧',
   switchToEnglish: '表示言語を英語に切り替える',
@@ -100,9 +99,9 @@ const ja = {
     '企業の公表資料、当局・報道機関の公表情報、出典リンクから確認できる情報のみを掲載しています。漏洩履歴を根拠にした営業や勧誘には利用しません。',
   hibpHeading: 'HIBPカタログと帰属表示',
   hibpAbout1:
-    ' の公開カタログから、検証済みの大規模事件を重複除外後に最大12件、教育用サンプルとして掲載しています。',
+    ' の公開カタログは候補事件の確認に利用します。候補は自動で地図に載せず、国・本社座標・原因・情報レベルを手作業で補った事件だけを掲載します。',
   hibpAbout2:
-    '本社所在地を確認できない事件は地図に推定位置を置かず、一覧・詳細のみで表示します。データの帰属先はHave I Been Pwned、ライセンスは',
+    'HIBPのPwnCountは「HIBP収録アカウント数」であり、公式の流出件数ではありません。採用した事件ではその旨とAttributionを保持します。データの帰属先はHave I Been Pwned、ライセンスは',
   hibpAbout3: 'です。HIBPと同等の検索・照会サービスは提供しません。',
   unitsHeading: '件数の単位',
   unitsAbout:
@@ -243,6 +242,7 @@ const ja = {
   locationUnknownCity: '所在地未確認',
   incidentYear: '公表年',
   leakedRecords: '流出件数',
+  incidentAttribution: '帰属表示',
   recordsNoteHeading: '件数の補足',
   infoLevel: '情報レベル',
   leakedTypes: '漏れた情報',
@@ -261,12 +261,6 @@ const ja = {
   incidentYearLabel: '事件年',
   speedLabel: '粒子速度',
   reachLabelDynamic: '到達範囲',
-  hibpCached: 'HIBP教育用サンプル {count}件（キャッシュ）',
-  hibpUpdating: 'HIBP教育用サンプル {count}件を表示中・更新中…',
-  hibpLoaded: 'HIBP検証済み教育用サンプル {count}件',
-  hibpRefreshFailed: 'HIBP更新に失敗。キャッシュ済みサンプルを表示中です。',
-  hibpUnavailable:
-    'HIBPに接続できません。手作業で整備した事件を表示中です。',
   hibpCause:
     'Have I Been Pwnedの公開カタログに掲載されています。個別の原因はこのカタログでは特定できません。',
   countryUS: '米国',
@@ -298,7 +292,7 @@ const ja = {
   certaintyPossible: '可能性',
   certaintyMaximum: '最大',
   certaintyReported: '報告値',
-  certaintyHibp: 'HIBP集計',
+  certaintyHibp: 'HIBP収録アカウント数',
 } as const;
 
 export type TranslationKey = keyof typeof ja;
@@ -322,8 +316,7 @@ const en: Record<TranslationKey, string> = {
   sortRecords: 'Record count',
   sortYear: 'Disclosure year',
   filterLevel: 'Data sensitivity',
-  catalogLoading: 'Checking the HIBP catalog…',
-  hibpFooter: 'HIBP data:',
+  hibpFooter: 'HIBP attribution:',
   openList: 'Open incident list',
   incidentList: 'Incident list',
   switchToEnglish: 'Switch the display language to English',
@@ -403,9 +396,9 @@ const en: Record<TranslationKey, string> = {
     'Only information available in company disclosures, public authority or media reports, and linked sources is included. Breach history is not used for sales or solicitation.',
   hibpHeading: 'HIBP catalog and attribution',
   hibpAbout1:
-    ' public catalog is used to show up to 12 verified large incidents as educational examples after removing duplicates.',
+    ' public catalog is used to review candidate incidents. Candidates are never plotted automatically; only incidents manually enriched with country, headquarters coordinates, cause, and data sensitivity are included.',
   hibpAbout2:
-    'Incidents without a verified headquarters location are shown only in the list and details, without an estimated map location. Data is attributed to Have I Been Pwned and licensed under ',
+    'HIBP PwnCount is the number of accounts in the HIBP catalog, not an official breach count. This distinction and any supplied Attribution are retained for accepted incidents. Data is attributed to Have I Been Pwned and licensed under ',
   hibpAbout3:
     '. This site does not provide a search or lookup service equivalent to HIBP.',
   unitsHeading: 'Count units',
@@ -549,6 +542,7 @@ const en: Record<TranslationKey, string> = {
   locationUnknownCity: 'Location unverified',
   incidentYear: 'Disclosure year',
   leakedRecords: 'Reported count',
+  incidentAttribution: 'Attribution',
   recordsNoteHeading: 'Count details',
   infoLevel: 'Data sensitivity',
   leakedTypes: 'Exposed information',
@@ -567,12 +561,6 @@ const en: Record<TranslationKey, string> = {
   incidentYearLabel: 'Incident year',
   speedLabel: 'Particle speed',
   reachLabelDynamic: 'Reach',
-  hibpCached: '{count} HIBP educational samples (cached)',
-  hibpUpdating: 'Showing {count} HIBP educational samples; updating…',
-  hibpLoaded: '{count} verified HIBP educational samples',
-  hibpRefreshFailed: 'HIBP update failed. Showing cached samples.',
-  hibpUnavailable:
-    'Could not connect to HIBP. Showing manually curated incidents.',
   hibpCause:
     'Listed in the public Have I Been Pwned catalog. The catalog does not identify the specific cause of this incident.',
   countryUS: 'United States',
@@ -604,7 +592,7 @@ const en: Record<TranslationKey, string> = {
   certaintyPossible: 'possible',
   certaintyMaximum: 'maximum',
   certaintyReported: 'reported',
-  certaintyHibp: 'HIBP count',
+  certaintyHibp: 'HIBP-listed accounts',
 };
 
 export const translate = (

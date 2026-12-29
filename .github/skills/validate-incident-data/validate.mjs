@@ -64,6 +64,10 @@ for (const [index, incident] of incidents.entries()) {
       (incident.recordsNoteEn === undefined)) {
     errors.push(`${label}: recordsNote and recordsNoteEn must be provided together.`);
   }
+  if (incident.attribution !== undefined &&
+      (typeof incident.attribution !== 'string' || !incident.attribution.trim())) {
+    errors.push(`${label}: attribution must be a non-empty string when provided.`);
+  }
   if (!Array.isArray(incident.dataTypes) || incident.dataTypes.length === 0 ||
       incident.dataTypes.some((type) => typeof type !== 'string' || !type.trim())) {
     errors.push(`${label}: at least one valid data type is required.`);
@@ -71,11 +75,32 @@ for (const [index, incident] of incidents.entries()) {
   if (!Number.isInteger(incident.level) || incident.level < 1 || incident.level > 5) {
     errors.push(`${label}: level must be an integer from 1 to 5.`);
   }
+  if (incident.sourceKind !== undefined &&
+      !['manual', 'hibp'].includes(incident.sourceKind)) {
+    errors.push(`${label}: unsupported sourceKind "${incident.sourceKind}".`);
+  }
+  if (incident.sourceKind === 'hibp') {
+    if (incident.recordsUnit !== 'accounts' || incident.recordsCertainty !== 'hibp') {
+      errors.push(`${label}: HIBP incidents must use accounts and hibp certainty.`);
+    }
+    if (typeof incident.recordsNote !== 'string' ||
+        !incident.recordsNote.trim() ||
+        typeof incident.recordsNoteEn !== 'string' ||
+        !incident.recordsNoteEn.trim()) {
+      errors.push(`${label}: HIBP incidents must explain in both languages that PwnCount is an HIBP account count.`);
+    }
+    if (typeof incident.sourceUrl !== 'string' ||
+        !incident.sourceUrl.startsWith('https://haveibeenpwned.com/breach/')) {
+      errors.push(`${label}: HIBP incidents must link to their HIBP breach entry.`);
+    }
+  }
 
   const hasLatitude = incident.lat !== null && incident.lat !== undefined;
   const hasLongitude = incident.lng !== null && incident.lng !== undefined;
   if (hasLatitude !== hasLongitude) {
     errors.push(`${label}: latitude and longitude must both be provided or both be null.`);
+  } else if (incident.sourceKind === 'hibp' && !hasLatitude) {
+    errors.push(`${label}: HIBP incidents must have manually verified headquarters coordinates.`);
   } else if (hasLatitude &&
       (!Number.isFinite(incident.lat) || incident.lat < -90 || incident.lat > 90 ||
        !Number.isFinite(incident.lng) || incident.lng < -180 || incident.lng > 180)) {

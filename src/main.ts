@@ -4,7 +4,6 @@ import {
   Map as MapLibreMap,
   setWorkerUrl,
   type ExpressionSpecification,
-  type GeoJSONSource,
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { FeatureCollection, Point } from 'geojson';
@@ -72,7 +71,7 @@ type IncidentProperties = Pick<
 
 const minRadius = 8;
 const maxRadius = 60;
-let incidents: Incident[] = [...manualIncidents];
+const incidents: Incident[] = [...manualIncidents];
 let logRecords: number[] = [];
 let minLogRecords = 0;
 let maxLogRecords = 0;
@@ -318,225 +317,6 @@ const riskAdviceRules = [
   },
 ] as const;
 
-interface HibpBreach {
-  Name: string;
-  Title: string;
-  BreachDate: string;
-  AddedDate: string;
-  PwnCount: number;
-  DataClasses: string[];
-  IsVerified: boolean;
-  IsFabricated: boolean;
-  IsRetired: boolean;
-  IsSpamList: boolean;
-}
-
-interface HibpCache {
-  fetchedAt: number;
-  incidents: Incident[];
-}
-
-const hibpDataTypeMap: Record<string, string> = {
-  'email addresses': 'email',
-  'phone numbers': 'phone',
-  'partial phone numbers': 'phone',
-  names: 'name',
-  'display names': 'name',
-  'physical addresses': 'address',
-  'geographic locations': 'address',
-  'dates of birth': 'dob',
-  passwords: 'password',
-  'historical passwords': 'password',
-  usernames: 'username',
-  'auth tokens': 'auth-token',
-  'security questions and answers': 'security-answers',
-  'password hints': 'password-hint',
-  'credit cards': 'credit-card',
-  'credit card cvv': 'credit-card',
-  'partial credit card data': 'credit-card',
-  'bank card numbers': 'credit-card',
-  'government issued ids': 'government-id',
-  'partial government issued ids': 'government-id',
-  "driver's licenses": 'government-id',
-  'passport numbers': 'passport-number',
-  'social security numbers': 'ssn',
-  'bank account numbers': 'bank-details',
-  'account balances': 'financial-record',
-  'financial investments': 'financial-record',
-  'financial transactions': 'financial-record',
-  'medical records': 'health-record',
-  'personal health data': 'health-record',
-  'health insurance information': 'health-record',
-};
-
-const hibpCacheKey = 'leakmap-hibp-curated-v1';
-const hibpCacheTtl = 24 * 60 * 60 * 1000;
-const hibpSampleLimit = 12;
-
-const isHibpBreach = (value: unknown): value is HibpBreach => {
-  if (typeof value !== 'object' || value === null) return false;
-  const record = value as Record<string, unknown>;
-  return (
-    typeof record.Name === 'string' &&
-    typeof record.Title === 'string' &&
-    typeof record.BreachDate === 'string' &&
-    typeof record.AddedDate === 'string' &&
-    typeof record.PwnCount === 'number' &&
-    Number.isFinite(record.PwnCount) &&
-    Array.isArray(record.DataClasses) &&
-    record.DataClasses.every((item) => typeof item === 'string') &&
-    typeof record.IsVerified === 'boolean' &&
-    typeof record.IsFabricated === 'boolean' &&
-    typeof record.IsRetired === 'boolean' &&
-    typeof record.IsSpamList === 'boolean'
-  );
-};
-
-const parseHibpEntries = (value: unknown): HibpBreach[] => {
-  if (!Array.isArray(value)) {
-    throw new Error('HIBP catalog response must be an array.');
-  }
-  return value.filter(isHibpBreach);
-};
-
-const readHibpCache = (): HibpCache | null => {
-  try {
-    const raw = localStorage.getItem(hibpCacheKey);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) {
-      throw new Error('HIBP cache has an invalid shape.');
-    }
-    const cache = parsed as Record<string, unknown>;
-    if (
-      typeof cache.fetchedAt !== 'number' ||
-      !Number.isFinite(cache.fetchedAt) ||
-      !Array.isArray(cache.incidents) ||
-      cache.incidents.length > hibpSampleLimit ||
-      !cache.incidents.every(isCachedHibpIncident)
-    ) {
-      throw new Error('HIBP cache has invalid fields.');
-    }
-    return {
-      fetchedAt: cache.fetchedAt,
-      incidents: cache.incidents,
-    };
-  } catch (error) {
-    console.warn('Unable to read the cached HIBP catalog:', error);
-    return null;
-  }
-};
-
-const isCachedHibpIncident = (value: unknown): value is Incident => {
-  if (typeof value !== 'object' || value === null) return false;
-  const record = value as Record<string, unknown>;
-  return (
-    record.sourceKind === 'hibp' &&
-    typeof record.id === 'string' &&
-    record.id.startsWith('hibp-') &&
-    typeof record.company === 'string' &&
-    typeof record.country === 'string' &&
-    typeof record.city === 'string' &&
-    record.lat === null &&
-    record.lng === null &&
-    typeof record.announcedYear === 'number' &&
-    Number.isInteger(record.announcedYear) &&
-    typeof record.records === 'number' &&
-    Number.isFinite(record.records) &&
-    record.recordsUnit === 'accounts' &&
-    Array.isArray(record.dataTypes) &&
-    record.dataTypes.every((type) => typeof type === 'string') &&
-    [1, 2, 3, 4, 5].includes(record.level as number) &&
-    typeof record.cause === 'string' &&
-    typeof record.sourceUrl === 'string' &&
-    record.sourceUrl.startsWith('https://haveibeenpwned.com/breach/')
-  );
-};
-
-const writeHibpCache = (cache: HibpCache) => {
-  try {
-    localStorage.setItem(hibpCacheKey, JSON.stringify(cache));
-  } catch (error) {
-    console.warn('Unable to cache the HIBP catalog:', error);
-  }
-};
-
-const normalizeCatalogKey = (value: string) =>
-  value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-const getHibpDataTypes = (record: HibpBreach) =>
-  [...new Set(
-    record.DataClasses.map((dataClass) => hibpDataTypeMap[dataClass.trim().toLowerCase()])
-      .filter((dataType): dataType is string => Boolean(dataType)),
-  )];
-
-const toHibpIncidents = (entries: HibpBreach[]): Incident[] => {
-  const existingKeys = new Set(
-    manualIncidents.flatMap((incident) => [
-      normalizeCatalogKey(incident.company),
-      normalizeCatalogKey(incident.id),
-    ]),
-  );
-  const selectedKeys = new Set<string>();
-
-  return entries
-    .filter(
-      (entry) =>
-        entry.IsVerified &&
-        !entry.IsFabricated &&
-        !entry.IsRetired &&
-        !entry.IsSpamList &&
-        entry.PwnCount >= 100_000,
-    )
-    .sort((a, b) => b.PwnCount - a.PwnCount)
-    .flatMap((entry): Incident[] => {
-      const key = normalizeCatalogKey(entry.Name);
-      const titleKey = normalizeCatalogKey(entry.Title);
-      const keys = [key, titleKey].filter(Boolean);
-      const slug = entry.Name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const dataTypes = getHibpDataTypes(entry);
-      const year = Number(entry.BreachDate.slice(0, 4));
-      if (
-        !key ||
-        !slug ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(entry.BreachDate) ||
-        keys.some((candidate) => existingKeys.has(candidate) || selectedKeys.has(candidate)) ||
-        dataTypes.length === 0 ||
-        !Number.isInteger(year)
-      ) {
-        return [];
-      }
-
-      keys.forEach((candidate) => selectedKeys.add(candidate));
-      const matchingLevels = riskAdviceRules
-        .filter((rule) => rule.types.some((type) => dataTypes.includes(type)))
-        .map((rule) => rule.level);
-      const level = Math.max(1, ...matchingLevels) as IncidentLevel;
-      return [
-        {
-          id: `hibp-${slug}`,
-          company: entry.Title || entry.Name,
-          country: t('countryUnknown'),
-          city: t('locationUnknownCity'),
-          lat: null,
-          lng: null,
-          announcedYear: year,
-          yearLabel: t('incidentYearLabel'),
-          records: entry.PwnCount,
-          recordsUnit: 'accounts',
-          recordsCertainty: 'hibp',
-          dataTypes,
-          level,
-          cause: translate('ja', 'hibpCause'),
-          causeEn: translate('en', 'hibpCause'),
-          sourceUrl: `https://haveibeenpwned.com/breach/${encodeURIComponent(entry.Name)}`,
-          sourceKind: 'hibp',
-        },
-      ];
-    })
-    .slice(0, hibpSampleLimit);
-};
-
 const comparisonPatterns = [
   {
     name: t('patternName0'),
@@ -690,7 +470,6 @@ panel.innerHTML = `
     <div id="level-checkboxes"></div>
   </fieldset>
   <div class="incident-count" id="incident-count" aria-live="polite"></div>
-  <div class="catalog-status" id="catalog-status" aria-live="polite">${t('catalogLoading')}</div>
   <div class="incident-list" id="incident-list"></div>
   <footer class="panel-footer">
     <div class="dataset-note">
@@ -934,8 +713,6 @@ const getFilteredIncidents = () =>
     );
 
 const listElement = panel.querySelector('#incident-list') as HTMLDivElement;
-const catalogStatusElement = panel.querySelector('#catalog-status') as HTMLDivElement;
-
 let spreadIncident: Incident | undefined;
 let currentFlowStep = -1;
 let lastFlowStep = 5;
@@ -1132,6 +909,9 @@ const openDetail = (incident: Incident) => {
       : language === 'en'
         ? incident.causeEn ?? incident.cause
         : incident.cause;
+  const attributionText = incident.attribution
+    ? `${t('incidentAttribution')}: ${escapeHtml(incident.attribution)}`
+    : '';
   const recordsNote =
     language === 'en' ? incident.recordsNoteEn : incident.recordsNote;
   const riskAdvice = riskAdviceRules
@@ -1177,6 +957,7 @@ const openDetail = (incident: Incident) => {
     ${riskAdvice ? `<section class="risk-advice-section"><h3>${t('riskDefense')}</h3><div class="risk-advice-list">${riskAdvice}</div></section>` : ''}
     <button class="spread-open" type="button">${t('followSpread')} <span aria-hidden="true">→</span></button>
     <a class="source-link" href="${escapeHtml(incident.sourceUrl)}" target="_blank" rel="noopener noreferrer">${incident.sourceKind === 'hibp' ? t('hibpSource') : t('source')} ↗</a>
+    ${attributionText ? `<p class="source-attribution">${attributionText}</p>` : ''}
   `;
   detailCard.classList.add('is-open');
   detailCard.querySelector('.detail-close')?.addEventListener('click', closeDetail);
@@ -1404,62 +1185,7 @@ interface ProjectedIncident {
 }
 
 const particles: Particle[] = [];
-let emissionProgress = incidents.map(() => 0);
-
-const applyHibpIncidents = (hibpIncidents: Incident[]) => {
-  incidents = [...manualIncidents, ...hibpIncidents];
-  refreshDerivedIncidentData();
-  emissionProgress = incidents.map(() => 0);
-  particles.length = 0;
-  renderIncidentList();
-  const source = map.getSource('incidents');
-  if (source?.type === 'geojson') {
-    (source as GeoJSONSource).setData(incidentFeatures);
-  }
-};
-
-const initializeHibpCatalog = async () => {
-  const cached = readHibpCache();
-  if (cached) {
-    applyHibpIncidents(cached.incidents);
-    if (Date.now() - cached.fetchedAt < hibpCacheTtl) {
-    catalogStatusElement.textContent = t('hibpCached', {
-      count: cached.incidents.length,
-    });
-      return;
-    }
-    catalogStatusElement.textContent = t('hibpUpdating', {
-    count: cached.incidents.length,
-    });
-  }
-
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 10_000);
-  try {
-    const response = await fetch('https://haveibeenpwned.com/api/v3/breaches', {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      throw new Error(`HIBP catalog request failed with HTTP ${response.status}.`);
-    }
-    const entries = parseHibpEntries(await response.json());
-    const curatedIncidents = toHibpIncidents(entries);
-    const nextCache = { fetchedAt: Date.now(), incidents: curatedIncidents };
-    writeHibpCache(nextCache);
-    applyHibpIncidents(curatedIncidents);
-    catalogStatusElement.textContent = t('hibpLoaded', {
-      count: curatedIncidents.length,
-    });
-  } catch (error) {
-    console.warn('Unable to refresh the HIBP catalog; using available data:', error);
-    catalogStatusElement.textContent = cached
-      ? t('hibpRefreshFailed')
-      : t('hibpUnavailable');
-  } finally {
-    window.clearTimeout(timeout);
-  }
-};
+const emissionProgress = incidents.map(() => 0);
 
 const isOnVisibleHemisphere = (
   incident: Incident & { lat: number; lng: number },
@@ -1629,5 +1355,3 @@ map.on('remove', () => cancelAnimationFrame(animationFrame));
 map.on('error', (event) => {
   console.error('MapLibre error:', event.error);
 });
-
-void initializeHibpCatalog();
