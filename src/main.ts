@@ -434,6 +434,9 @@ const formatRecords = (incident: Incident) => {
 const formatRecordsCertainty = (incident: Incident) =>
   recordsCertaintyLabels[incident.recordsCertainty];
 
+const isHibpCount = (incident: Incident) =>
+  incident.sourceKind === 'hibp' || incident.recordsCertainty === 'hibp';
+
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
     const entities: Record<string, string> = {
@@ -900,7 +903,7 @@ const closeDetail = () => {
 };
 
 const openDetail = (incident: Incident) => {
-  const isHibpCount = incident.recordsCertainty === 'hibp';
+  const hibpCount = isHibpCount(incident);
   const locationLabel = hasCoordinates(incident)
     ? `${countryNames[incident.country] ?? incident.country} / ${incident.city}`
     : t('locationUnknown');
@@ -939,10 +942,10 @@ const openDetail = (incident: Incident) => {
     <h2>${escapeHtml(incident.company)}</h2>
     <div class="detail-meta">
       <div><span>${escapeHtml(incident.yearLabel ? t('incidentYearLabel') : t('incidentYear'))}</span><strong>${incident.announcedYear}</strong></div>
-      <div class="${isHibpCount ? 'hibp-count-metric' : ''}">
-        <span>${isHibpCount ? t('hibpCountHeading') : t('leakedRecords')}</span>
-        <strong class="${isHibpCount ? 'hibp-count-value' : ''}">${formatRecords(incident)}</strong>
-        <small class="certainty-label ${isHibpCount ? 'hibp-count-label' : ''}">${isHibpCount ? t('hibpCountDisclaimer') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
+      <div class="${hibpCount ? 'hibp-count-metric' : ''}">
+        <span>${hibpCount ? t('hibpCountHeading') : t('leakedRecords')}</span>
+        <strong class="${hibpCount ? 'hibp-count-value' : ''}">${formatRecords(incident)}</strong>
+        <small class="certainty-label ${hibpCount ? 'hibp-count-label' : ''}">${hibpCount ? t('hibpCountDisclaimer') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
       </div>
       <div><span>${t('infoLevel')}</span><strong><i class="level-dot level-${incident.level}"></i>Lv${incident.level} / ${levelNames[incident.level]}</strong></div>
     </div>
@@ -991,7 +994,7 @@ const renderIncidentList = () => {
   }
 
   filtered.forEach((incident) => {
-    const isHibpCount = incident.recordsCertainty === 'hibp';
+    const hibpCount = isHibpCount(incident);
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'incident-item';
@@ -1010,7 +1013,7 @@ const renderIncidentList = () => {
       </span>
       <span class="item-records">
         <span class="item-records-value">${formatRecords(incident)}</span>
-        <small class="certainty-label ${isHibpCount ? 'hibp-count-label' : ''}">${isHibpCount ? t('hibpCountListLabel') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
+        <small class="certainty-label ${hibpCount ? 'hibp-count-label' : ''}">${hibpCount ? t('hibpCountListLabel') : `${t('certaintyPrefix')}: ${formatRecordsCertainty(incident)}`}</small>
       </span>
     `;
     item.addEventListener('click', () => flyToIncident(incident));
